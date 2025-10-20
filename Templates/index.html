@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VinylRecords - Tu tienda de vinilos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #ff6b6b;
+            --color-accent: #4ecdc4;
+            --color-light: #ffffff;
+            --color-dark: #0f0f0f;
+            --color-bg: #111111;
+            --color-card: #1e1e1e;
+            --color-text-secondary: #a0a0a0;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(78, 205, 196, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(78, 205, 196, 0.6); }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes modalSlideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.8);
+            }
+        }
+
+        @keyframes overlayFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes overlayFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        
+        /* Header */
+        header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo i {
+            margin-right: 0.8rem;
+            color: var(--color-secondary);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a.active {
+            color: var(--color-accent);
+        }
+        
+        nav a:hover, nav a:focus {
+            color: var(--color-accent);
+            transform: translateY(-2px);
+            outline: none;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a.active::after {
+            width: 100%;
+        }
+        
+        nav a:hover::after, nav a:focus::after {
+            width: 100%;
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--color-accent);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.2);
+        }
+        
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: var(--color-light);
+            outline: none;
+            width: 250px;
+            font-size: 0.95rem;
+        }
+        
+        .search-bar input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .header-icon {
+            font-size: 1.3rem;
+            color: var(--color-light);
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .header-icon:hover, .header-icon:focus {
+            color: var(--color-accent);
+            background: rgba(78, 205, 196, 0.1);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--color-secondary);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: overlayFadeIn 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-overlay.hiding {
+            animation: overlayFadeOut 0.3s ease forwards;
+        }
+
+        .modal {
+            background: var(--color-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            box-shadow: var(--shadow-heavy);
+            backdrop-filter: blur(20px);
+            animation: modalSlideIn 0.4s ease;
+            overflow: hidden;
+        }
+
+        .modal.hiding {
+            animation: modalSlideOut 0.3s ease forwards;
+        }
+
+        .modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover, .modal-close:focus {
+            color: var(--color-light);
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
+            outline: none;
+        }
+
+        .modal-title {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--color-light), var(--color-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: var(--color-text-secondary);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--color-light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-accent);
+            box-shadow: 0 0 20px rgba(78, 205, 196, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .form-label {
+            position: absolute;
+            top: -8px;
+            left: 15px;
+            background: var(--color-card);
+            color: var(--color-text-secondary);
+            padding: 0 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            opacity: 1;
+            color: var(--color-accent);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            color: var(--color-light);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before, .btn:focus::before {
+            left: 100%;
+        }
+        
+        .btn:hover, .btn:focus {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--shadow-heavy);
+            outline: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--color-light);
+        }
+
+        .btn-secondary:hover, .btn-secondary:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--color-accent);
+        }
+
+        .modal-switch {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--color-text-secondary);
+        }
+
+        .modal-switch a {
+            color: var(--color-accent);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .modal-switch a:hover, .modal-switch a:focus {
+            color: var(--color-secondary);
+            outline: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 26, 0.8) 0%, 
+                rgba(15, 15, 15, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--color-light) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin-bottom: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        /* Featured Products */
+        .featured {
+            padding: 8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--color-light) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+            border-radius: 2px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background: var(--color-card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+            border-color: var(--color-accent);
+        }
+        
+        .product-image {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, var(--color-secondary), var(--color-accent));
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(255, 107, 107, 0.1) 0%, 
+                rgba(78, 205, 196, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-image::after {
+            opacity: 1;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--color-secondary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 3;
+        }
+
+        .product-favorite {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-favorite:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: scale(1.1);
+        }
+
+        .product-favorite.active {
+            color: var(--color-secondary);
+        }
+        
+        .product-info {
+            padding: 2rem;
+        }
+        
+        .product-title {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-light);
+        }
+        
+        .product-artist {
+            color: var(--color-text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+        
+        .product-price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: #ffd700;
+        }
+
+        .rating-text {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-title {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-light);
+        }
+
+        .category-description {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .welcome::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.02"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .welcome-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome h2 {
+            font-family: var(--font-title);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--color-light), var(--color-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .welcome p {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-accent);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--color-light);
+        }
+
+        .feature p {
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            padding: 5rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-section h3 {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-section p {
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: var(--color-text-secondary);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover, .footer-links a:focus {
+            color: var(--color-accent);
+            transform: translateX(5px);
+            outline: none;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .social-icons a:hover, .social-icons a:focus {
+            background: var(--color-secondary);
+            border-color: var(--color-secondary);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+            outline: none;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--color-text-secondary);
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--color-card);
+            color: var(--color-light);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 10000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            color: var(--color-accent);
+            font-size: 1.5rem;
+        }
+
+        .toast.success i {
+            color: #4CAF50;
+        }
+
+        .toast.error i {
+            color: var(--color-secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .search-bar {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .search-bar input {
+                width: 200px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title, .welcome h2 {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .modal {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-secondary));
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-record-vinyl"></i>
+                VinylRecords
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="/catalogo">Catálogo</a></li>
+                    <li><a href="generos.html">Géneros</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar álbumes, artistas...">
+                </div>
+                <div class="header-icon" id="loginBtn"><i class="fas fa-user"></i></div>
+                <div class="header-icon" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">Iniciar Sesión</h2>
+            <p class="modal-subtitle">Bienvenido de vuelta a VinylRecords</p>
+            
+            <form class="modal-form">
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Correo electrónico" required>
+                    <label class="form-label">Email</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" placeholder="Contraseña" required>
+                    <label class="form-label">Contraseña</label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn">Iniciar Sesión</button>
+                </div>
+            </form>
+            
+            <div class="modal-switch">
+                ¿No tienes cuenta? <a href="#" onclick="switchModal('loginModal', 'registerModal')">Regístrate</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div id="registerModal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">Crear Cuenta</h2>
+            <p class="modal-subtitle">Únete a la comunidad de VinylRecords</p>
+            
+            <form class="modal-form">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Nombre completo" required>
+                    <label class="form-label">Nombre</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Correo electrónico" required>
+                    <label class="form-label">Email</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" placeholder="Contraseña" required>
+                    <label class="form-label">Contraseña</label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn">Crear Cuenta</button>
+                </div>
+            </form>
+            
+            <div class="modal-switch">
+                ¿Ya tienes cuenta? <a href="#" onclick="switchModal('registerModal', 'loginModal')">Inicia sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bienvenido a la tienda de vinilos</h1>
+            <p>Explora nuestra colección de discos. La música cobra vida en vinilo con nuestra exclusiva selección de vinilos premium.</p>
+            <a href="/catalogo" class="btn">Ver Catálogo</a>
+        </div>
+    </section>
+
+    <section class="featured">
+        <h2 class="section-title">Lanzamientos Destacados</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://cdn-p.smehost.net/sites/5b3bac59eb36401694af3a241173447f/wp-content/uploads/2025/05/Damiano-David-Voices.jpg">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-favorite" data-product="1"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Funny Little Fears</h3>
+                    <p class="product-artist">Damiano David</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(127 reseñas)</span>
+                    </div>
+                    <p class="product-price">$1,576.06</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="1">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.spellboundgalleries.com/wp-content/uploads/2018/09/morning-glory-new-300x300.jpg">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-favorite" data-product="2"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">(Whats the Story) Morning Glory (Vinyl)</h3>
+                    <p class="product-artist">OASIS</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(89 reseñas)</span>
+                    </div>
+                    <p class="product-price">$1,134.89</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="2">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://residentvinyl.com/cdn/shop/products/nirvana-nevermind.png?v=1668479634" alt="Álbum Clásico">
+                    <div class="product-badge">Limitado</div>
+                    <div class="product-favorite" data-product="3"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Nevermind</h3>
+                    <p class="product-artist">Nirvana</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(203 reseñas)</span>
+                    </div>
+                    <p class="product-price">€28.99</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="3">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://m.media-amazon.com/images/I/61VO5mwSWcL._AC_UL480_FMwebp_QL65_.jpg">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-favorite" data-product="4"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Definitely Maybe</h3>
+                    <p class="product-artist">OASIS</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(89 reseñas)</span>
+                    </div>
+                    <p class="product-price">$1,134.89</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="4">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://http2.mlstatic.com/D_Q_NP_2X_694893-MLM73568412276_122023-E.webp">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-favorite" data-product="5"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Some Girls</h3>
+                    <p class="product-artist">The Rolling Stones</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(74 reseñas)</span>
+                    </div>
+                    <p class="product-price">$879.99</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="5">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://http2.mlstatic.com/D_NQ_NP_2X_677231-MLM80198205415_102024-F-arctic-monkeys-am-lp-vinyl.webp">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-favorite" data-product="6"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">AM</h3>
+                    <p class="product-artist">Arctic Monkeys</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(310 reseñas)</span>
+                    </div>
+                    <p class="product-price">$1,299.00</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="6">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://http2.mlstatic.com/D_NQ_NP_2X_636265-MLA88906410635_072025-F.webp">
+                    <div class="product-badge">Limitado</div>
+                    <div class="product-favorite" data-product="7"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">The Wall</h3>
+                    <p class="product-artist">Pink Floyd</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(192 reseñas)</span>
+                    </div>
+                    <p class="product-price">$1,489.00</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="7">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://http2.mlstatic.com/D_NQ_NP_2X_670074-MLA84483470219_052025-F.webp">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-favorite" data-product="8"><i class="far fa-heart"></i></div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Speak Now (Taylor's Version)</h3>
+                    <p class="product-artist">Taylor Swift</p>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <span class="rating-text">(251 reseñas)</span>
+                    </div>
+                    <p class="product-price">$1,359.00</p>
+                    <div class="product-actions">
+                        <a href="#" class="btn" data-product="8">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2 class="section-title">Explora por Género</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <i class="fas fa-headphones-alt category-icon"></i>
+                <h3 class="category-title">Rock Clásico</h3>
+                <p class="category-description">Los vinilos que definieron una era. Encuentra a tus bandas legendarias favoritas.</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-compact-disc category-icon"></i>
+                <h3 class="category-title">Pop Moderno</h3>
+                <p class="category-description">Los éxitos más recientes de tus artistas pop preferidos, en formato vinilo.</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-guitar category-icon"></i>
+                <h3 class="category-title">Indie & Alternativo</h3>
+                <p class="category-description">Descubre joyas ocultas y sonidos únicos de la escena independiente.</p>
+            </div>
+            <div class="category-card">
+                <i class="fas fa-volume-up category-icon"></i>
+                <h3 class="category-title">Jazz & Blues</h3>
+                <p class="category-description">Sumérgete en el sonido cálido de los grandes maestros del jazz y blues.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="welcome">
+        <div class="welcome-content">
+            <h2>Bienvenido a VinylRecords</h2>
+            <p>Somos apasionados por la música en su formato más auténtico. En VinylRecords nos dedicamos a ofrecerte la mejor selección de vinilos, desde ediciones limitadas hasta clásicos atemporales, todo con la mejor calidad de sonido.</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Envío Rápido</h3>
+                    <p>Recibe tus vinilos en perfectas condiciones y en tiempo récord.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-medal"></i>
+                    <h3>Calidad Garantizada</h3>
+                    <p>Todos nuestros productos son originales y de la más alta calidad.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>Soporte 24/7</h3>
+                    <p>Nuestro equipo está siempre disponible para ayudarte.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo"></i>
+                    <h3>Devoluciones</h3>
+                    <p>30 días para cambiar o devolver tu producto si no estás satisfecho.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>VinylRecords</h3>
+                <p>Tu destino en línea para vinilos de alta calidad. Creamos una conexión entre los artistas y tú a través del sonido más puro.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Servicio al Cliente</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Envío y Devoluciones</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <ul class="footer-links">
+                    <li><a href="/catalogo"><i class="fas fa-chevron-right"></i> Catálogo Completo</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Lanzamientos</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Más Vendidos</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Artistas</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 VinylRecords. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Producto añadido al carrito</span>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentModal = null;
+        let cartItems = [];
+        let favorites = [];
+
+        // Función para mostrar notificaciones toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = toast.querySelector('i');
+            
+            toastMessage.textContent = message;
+            toast.className = 'toast ' + type;
+            
+            if (type === 'success') {
+                toastIcon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle';
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Función para actualizar el contador del carrito
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            const totalItems = cartItems.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Mostrar/ocultar el contador
+            if (totalItems > 0) {
+                cartCount.style.display = 'flex';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+
+        // Función para añadir producto al carrito
+        function addToCart(productId, productTitle) {
+            const existingItem = cartItems.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cartItems.push({
+                    id: productId,
+                    title: productTitle,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            showToast(`${productTitle} añadido al carrito`);
+        }
+
+        // Función para alternar favoritos
+        function toggleFavorite(productId, element) {
+            const index = favorites.indexOf(productId);
+            
+            if (index === -1) {
+                favorites.push(productId);
+                element.innerHTML = '<i class="fas fa-heart"></i>';
+                element.classList.add('active');
+                showToast('Añadido a favoritos');
+            } else {
+                favorites.splice(index, 1);
+                element.innerHTML = '<i class="far fa-heart"></i>';
+                element.classList.remove('active');
+                showToast('Eliminado de favoritos');
+            }
+            
+            // Guardar en localStorage (comentado para artifacts)
+            // localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+
+        // Función para abrir modal
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                // Cerrar modal actual si existe
+                if (currentModal && currentModal !== modalId) {
+                    closeModal(currentModal, false);
+                }
+                
+                modal.classList.add('show');
+                currentModal = modalId;
+                document.body.style.overflow = 'hidden';
+                
+                // Focus en el primer input
+                setTimeout(() => {
+                    const firstInput = modal.querySelector('.form-input');
+                    if (firstInput) firstInput.focus();
+                }, 300);
+            }
+        }
+
+        // Función para cerrar modal
+        function closeModal(modalId, enableScroll = true) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hiding');
+                
+                setTimeout(() => {
+                    modal.classList.remove('show', 'hiding');
+                    if (enableScroll) {
+                        document.body.style.overflow = '';
+                        currentModal = null;
+                    }
+                }, 300);
+            }
+        }
+
+        // Función para cambiar entre modales
+        function switchModal(fromModalId, toModalId) {
+            const fromModal = document.getElementById(fromModalId);
+            const toModal = document.getElementById(toModalId);
+            
+            if (fromModal && toModal) {
+                fromModal.classList.add('hiding');
+                
+                setTimeout(() => {
+                    fromModal.classList.remove('show', 'hiding');
+                    toModal.classList.add('show');
+                    currentModal = toModalId;
+                    
+                    // Focus en el primer input del nuevo modal
+                    setTimeout(() => {
+                        const firstInput = toModal.querySelector('.form-input');
+                        if (firstInput) firstInput.focus();
+                    }, 100);
+                }, 200);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Botón de login en header
+            const loginBtn = document.getElementById('loginBtn');
+            if (loginBtn) {
+                loginBtn.addEventListener('click', () => openModal('loginModal'));
+            }
+
+            // Botón de carrito en header
+            const cartBtn = document.getElementById('cartBtn');
+            if (cartBtn) {
+                cartBtn.addEventListener('click', () => {
+                    if (cartItems.length > 0) {
+                        showToast(`Tienes ${cartItems.reduce((total, item) => total + item.quantity, 0)} productos en el carrito`);
+                    } else {
+                        showToast('Tu carrito está vacío', 'error');
+                    }
+                });
+            }
+
+            // Cerrar modal al hacer click en el overlay
+            document.querySelectorAll('.modal-overlay').forEach(overlay => {
+                overlay.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeModal(this.id);
+                    }
+                });
+            });
+
+            // Cerrar modal con la tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && currentModal) {
+                    closeModal(currentModal);
+                }
+            });
+
+            // Manejar formularios
+            document.querySelectorAll('.modal-form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Aquí iría la lógica de autenticación
+                    const isLoginForm = this.closest('#loginModal');
+                    const isRegisterForm = this.closest('#registerModal');
+                    
+                    if (isLoginForm) {
+                        console.log('Procesando login...');
+                        // Simular login exitoso
+                        setTimeout(() => {
+                            showToast('¡Sesión iniciada correctamente!');
+                            closeModal('loginModal');
+                        }, 500);
+                    } else if (isRegisterForm) {
+                        console.log('Procesando registro...');
+                        // Simular registro exitoso
+                        setTimeout(() => {
+                            showToast('¡Cuenta creada correctamente!');
+                            closeModal('registerModal');
+                        }, 500);
+                    }
+                });
+            });
+
+            // Botones de favoritos
+            document.querySelectorAll('.product-favorite').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product');
+                    const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+                    toggleFavorite(productId, this);
+                });
+            });
+
+            // Botones de añadir al carrito
+            document.querySelectorAll('.product-actions .btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productId = this.getAttribute('data-product');
+                    const productCard = this.closest('.product-card');
+                    const productTitle = productCard.querySelector('.product-title').textContent;
+                    
+                    // Efecto visual
+                    this.style.transform = 'scale(0.95)';
+                    this.textContent = '¡Añadido!';
+                    
+                    setTimeout(() => {
+                        this.style.transform = '';
+                        this.textContent = 'Añadir al carrito';
+                    }, 1000);
+                    
+                    addToCart(productId, productTitle);
+                });
+            });
+
+            // Efectos de hover en cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+
+            // Efectos de parallax ligero en el hero
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.hero');
+                if (parallax) {
+                    const speed = scrolled * 0.5;
+                    parallax.style.transform = `translateY(${speed}px)`;
+                }
+            });
+        });
+
+        // Función para manejar el buscador
+        document.querySelector('.search-bar input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const searchTerm = this.value.trim();
+                if (searchTerm) {
+                    console.log(`Buscando: ${searchTerm}`);
+                    // Aquí iría la lógica de búsqueda
+                    showToast(`Buscando "${searchTerm}"...`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
